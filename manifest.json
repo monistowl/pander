@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Pander — Pangram Filter for X",
+  "version": "1.0.0",
+  "description": "Filter X.com posts by Pangram score and display scores inline.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://text.external-api.pangram.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pander Settings"
+  }
+}

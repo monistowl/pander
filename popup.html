@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pander</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      width: 300px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #0f172a;
+      background: #fff;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    h1 span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #6366f1;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: #6366f1;
+      cursor: pointer;
+    }
+
+    .slider-value {
+      min-width: 28px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #6366f1;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 14px;
+    }
+
+    .toggle-label {
+      font-weight: 600;
+      color: #374151;
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .switch .track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #d1d5db;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .switch .track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .switch input:checked + .track { background: #6366f1; }
+    .switch input:checked + .track::after { transform: translateX(16px); }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 0;
+    }
+
+    button {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button#save {
+      background: #6366f1;
+      color: #fff;
+    }
+
+    button#save:hover { background: #4f46e5; }
+
+    button#scan {
+      background: #f1f5f9;
+      color: #374151;
+    }
+
+    button#scan:hover { background: #e2e8f0; }
+    button#scan:disabled { opacity: 0.5; cursor: default; }
+
+    #status {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: #22c55e;
+      min-height: 16px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 3px;
+    }
+  </style>
+</head>
+<body>
+  <h1><span class="dot"></span> Pander</h1>
+
+  <div class="field">
+    <label for="apiKey">Pangram API Key</label>
+    <input type="password" id="apiKey" placeholder="paste your key here" autocomplete="off" />
+    <p class="hint">Get yours at pangram.com</p>
+  </div>
+
+  <div class="toggle-row">
+    <span class="toggle-label">Filter posts by score</span>
+    <label class="switch">
+      <input type="checkbox" id="filterEnabled" />
+      <span class="track"></span>
+    </label>
+  </div>
+
+  <div class="toggle-row">
+    <span class="toggle-label">Continuous mode</span>
+    <label class="switch">
+      <input type="checkbox" id="continuousMode" />
+      <span class="track"></span>
+    </label>
+  </div>
+
+  <div class="field">
+    <label>Minimum score <span class="slider-value" id="minVal">0</span></label>
+    <div class="slider-row">
+      <input type="range" id="minScore" min="0" max="100" value="0" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Maximum score <span class="slider-value" id="maxVal">100</span></label>
+    <div class="slider-row">
+      <input type="range" id="maxScore" min="0" max="100" value="100" />
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button id="save">Save settings</button>
+    <button id="scan">Scan page</button>
+  </div>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
